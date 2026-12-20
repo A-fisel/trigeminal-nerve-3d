@@ -35,11 +35,11 @@
 </form>
 <script>
 (() => {
-  const SALT = Uint8Array.from(atob('q2R75tWjXVG13Glv5KXdcQ=='), (c) => c.charCodeAt(0)), ITER = 310000, KEY = 'tn3d-key';
+  const SALT = Uint8Array.from(atob('l6M94yIHbGEAJaXdTLiMHQ=='), (c) => c.charCodeAt(0)), ITER = 310000, KEY = 'tn3d-key';
   const $ = (id) => document.getElementById(id), msg = (t, info) => { $('msg').textContent = t; $('msg').className = info ? 'info' : ''; };
   const b64 = (u) => btoa(String.fromCharCode(...u)), unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   let data = null;
-  const getData = () => data || (data = fetch('app.dat').then((r) => { if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }));
+  const getData = () => data || (data = fetch('app-ff03f1570c.dat', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }));
   async function deriveRaw(password) {
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
     return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: SALT, iterations: ITER, hash: 'SHA-256' }, base, 256));
@@ -56,7 +56,7 @@
   $('f').addEventListener('submit', async (e) => {
     e.preventDefault(); $('go').disabled = true; msg('Opening…', true);
     try {
-      const raw = await deriveRaw($('pw').value);
+      const raw = await deriveRaw($('pw').value.trim());
       try { if ($('keep').checked) localStorage.setItem(KEY, b64(raw)); } catch (x) { /* private mode */ }
       await open(raw);
     } catch (err) {
