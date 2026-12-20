@@ -35,7 +35,7 @@
 </form>
 <script>
 (() => {
-  const SALT = Uint8Array.from(atob('OeOM2Sew34VMvrDtWLFT/w=='), (c) => c.charCodeAt(0)), ITER = 310000, KEY = 'tn3d-key';
+  const SALT = Uint8Array.from(atob('q2R75tWjXVG13Glv5KXdcQ=='), (c) => c.charCodeAt(0)), ITER = 310000, KEY = 'tn3d-key';
   const $ = (id) => document.getElementById(id), msg = (t, info) => { $('msg').textContent = t; $('msg').className = info ? 'info' : ''; };
   const b64 = (u) => btoa(String.fromCharCode(...u)), unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   let data = null;
